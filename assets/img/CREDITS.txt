@@ -1,0 +1,10 @@
+Life by Design Church — image credits
+
+hero.jpg, logo.png, favicon.png
+  Source: the church's own original site (lifebydesignchurch.lovable.app).
+  Carried across in the Lovable → WDF rebuild, Phase 2 (2026-07-19).
+  Not stock photography — no attribution required, this is the church's own brand asset.
+
+welcome.jpg, moment-1.jpg, moment-2.jpg, moment-3.jpg, visit.jpg
+  Source: Pexels (https://pexels.com), fetched via the Pexels API.
+  Pexels license — no attribution legally required, credited here for the record.

@@ -1,6 +1,7 @@
-/* Revival Fire Ministry — motion & the living ember field.
-   Signature element: canvas embers rising through the Kalahari night,
-   with a GSAP-orchestrated hero and scroll-triggered reveals. */
+/* Life by Design Church — motion & the living light field.
+   Signature element: a hand-drawn path that grows into a tree as you scroll —
+   "you are not an accident, you were designed" — plus a GSAP-orchestrated
+   hero and scroll-triggered reveals. */
 
 (() => {
   'use strict';
@@ -145,6 +146,31 @@
       scrollTrigger: { trigger: el, start: 'top 86%' },
     });
   });
+
+  // Pinned "design" moment: the path draws itself and blossoms into a tree —
+  // echoes the church's own mark (a tree growing from a pencil).
+  const trunk = document.getElementById('pathTrunk');
+  if (trunk) {
+    const branches = document.getElementById('pathBranches');
+    const leaves = branches ? branches.querySelectorAll('.leaf') : [];
+    const branchPaths = branches ? branches.querySelectorAll('path') : [];
+    const len = trunk.getTotalLength();
+    gsap.set(trunk, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.set(branchPaths, { opacity: 0 });
+    gsap.set(leaves, { opacity: 0, scale: 0, transformOrigin: '50% 50%' });
+    gsap.set('#designLineA', { opacity: 0, y: 14 });
+    gsap.set('#designLineB', { opacity: 0, y: 14 });
+
+    const dtl = gsap.timeline({
+      scrollTrigger: { trigger: '#design', start: 'top top', end: '+=130%', scrub: 0.6, pin: true, pinSpacing: true },
+    });
+    dtl.to(trunk, { strokeDashoffset: 0, ease: 'none', duration: 6 })
+      .to('#designLineA', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 0.6)
+      .to('#designLineA', { opacity: 0.35, duration: 0.6 }, 4.6)
+      .to(branchPaths, { opacity: 1, duration: 0.8, ease: 'power2.out' }, 4.6)
+      .to(leaves, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.08, ease: 'back.out(2)' }, 4.9)
+      .to('#designLineB', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 5.2);
+  }
 
   // Pinned scripture: hold, drift the embers, gently scale the verse
   ScrollTrigger.create({
